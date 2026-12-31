@@ -1,0 +1,6 @@
+:root { --accent: #285444; --wash: #e4eddd; --highlight: #d9c580; --paper: #fbf7e9; }
+.hero { border: 0; color: #fbf4d9; --wash: #23483e; --highlight: #5c7760; }
+.hero p { color: #ede5c9; }
+.hero .button { color: #243a29; background: #ebd17e; border-color: #ebd17e; }
+.hero-detail { color: #243a29; transform: rotate(-3deg); }
+.mark { border-radius: 50%; }
