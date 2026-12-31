@@ -61,13 +61,16 @@ function view({ path, fixtures, state, fields }) {
   if (path.startsWith('/workshops/')) {
     const workshop = fixtures.workshops.find(entry => path === '/workshops/' + entry.id);
     if (!workshop) return;
+    const availableSeats = fixtures.sessions
+      .filter(session => session.workshopId === workshop.id)
+      .reduce((total, session) => total + seatsLeft(state, session), 0);
     return { title: workshop.name, html: heading(workshop.name, workshop.summary) + `
       <div class="layout"><section class="panel"><h2>Reserve a session</h2>${form('reserve', path, `
         <input type="hidden" name="workshop" value="${workshop.id}">
         ${sessionPicker(state, fixtures, workshop.id, null, fields?.get('session'))}
         <label>Seats<input type="number" name="seats" min="1" max="6" value="${esc(fields?.get('seats') ?? 1)}" required></label>
         ${goButton('Reserve seats')}`)}</section>
-        <aside class="panel"><h2>Workshop details</h2>${rows([['Per person', cash(workshop.price)], ['Location', 'Pine Creek Field Station'], ['Time zone', 'Pacific']])}</aside></div>` };
+        <aside class="panel"><h2>Workshop details</h2>${rows([['Per person', cash(workshop.price)], ['Seats across sessions', availableSeats], ['Location', 'Pine Creek Field Station'], ['Time zone', 'Pacific']])}</aside></div>` };
   }
 
   if (path === '/reservations') return { title: 'My reservations', html: heading('My reservations', 'View, move, or cancel a session.', link('/', 'Browse workshops')) +
