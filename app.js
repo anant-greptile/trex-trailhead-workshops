@@ -86,7 +86,7 @@ function view({ path, fixtures, state, fields }) {
     ${form('cancel', path, `<input type="hidden" name="id" value="${reservation.id}">${goButton('Cancel reservation', 'secondary')}`, 'section')}</section>`;
   return { title: reservation.id, html: heading(workshop.name, reservation.canceled ? 'This reservation was canceled.' : 'Your workshop reservation is confirmed.', link('/reservations', 'My reservations')) +
     `<div class="layout"><section class="panel"><div class="row"><h2>Reservation ${reservation.id}</h2>${pill(reservation.canceled ? 'Canceled' : 'Confirmed')}</div>
-    ${rows([['Session', session.date], ['Seats', reservation.seats], ['Total', cash(workshop.price * reservation.seats)]])}</section>${controls}</div>` };
+    ${rows([['Session', session.date], ['Location', 'Pine Creek Field Station'], ['Seats', reservation.seats], ['Total', cash(workshop.price * reservation.seats)]])}</section>${controls}</div>` };
 }
 
 function act({ action, fixtures, state, fields }) {
