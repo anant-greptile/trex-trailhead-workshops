@@ -28,7 +28,7 @@ function chooseSession(state, fixtures, workshop, fields, seats, reservationId) 
   const session = fixtures.sessions.find(entry => entry.id === fields.get('session') && entry.workshopId === workshop.id);
   if (!session) throw new Problem('Choose a session for this workshop.');
   const remaining = seatsLeft(state, session, reservationId);
-  if (remaining < seats) throw new Problem(`Only ${remaining} ${remaining === 1 ? 'seat is' : 'seats are'} available for that session.`, 409);
+  if (!reservationId && remaining < seats) throw new Problem(`Only ${remaining} ${remaining === 1 ? 'seat is' : 'seats are'} available for that session.`, 409);
   return session;
 }
 
